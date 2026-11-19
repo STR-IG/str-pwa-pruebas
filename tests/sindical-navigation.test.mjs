@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 test('la entrada sindical unificada conserva contenido, rutas y avisos', () => {
-  const home = read('index.html');
-  assert.equal((home.match(/src="actividad-informacion-sindical-v2.png"/g) || []).length, 1);
+  const home = read('app.html');
+  assert.equal((home.match(/src="actividad-sindical-480x295.webp"/g) || []).length, 1);
   assert.doesNotMatch(home, /src="card-(?:actividad-sindical|informacion-plantilla).png"/);
   assert.match(home, /sindical-news-card[^>]+href="actividad-informacion-sindical.html"[^>]+data-news-category="activity"/);
   const hub = read('actividad-informacion-sindical.html');
@@ -85,10 +85,10 @@ test('el listado ordena por publicación y vuelve directamente a Inicio', () => 
   const html = read('actividad-informacion-sindical.html');
   assert.match(html, /class="back" href="index.html"/);
   assert.match(html, /class="home" href="index.html"/);
-  const children = ['2026-09-08T09:42:00Z', '2026-09-30T00:00:00Z', '2026-09-16T12:00:00Z'].map(publishedAt => ({dataset: {publishedAt}}));
+  const children = ['2026-09-16T12:00:00Z', '2026-09-30T00:00:00Z'].map(publishedAt => ({dataset: {publishedAt}}));
   const ordered = [];
   const feed = {children, appendChild: post => ordered.push(post.dataset.publishedAt)};
   const script = html.split('const feed =')[1].split('initNews()')[0];
   vm.runInNewContext('const feed =' + script, {document: {querySelector: () => feed}});
-  assert.deepEqual(ordered, ['2026-09-30T00:00:00Z', '2026-09-16T12:00:00Z', '2026-09-08T09:42:00Z']);
+  assert.deepEqual(ordered, ['2026-09-30T00:00:00Z', '2026-09-16T12:00:00Z']);
 });

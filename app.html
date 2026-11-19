@@ -67,6 +67,8 @@
     .news-notification-card { position:relative; }
     .news-notification-badge { position:absolute; top:8px; right:8px; z-index:5; min-width:28px; height:28px; padding:0 8px; border:2px solid #fff; border-radius:999px; display:none; align-items:center; justify-content:center; color:#fff; background:var(--red); box-shadow:0 3px 10px rgba(0,0,0,.24); font-size:15px; line-height:1; font-weight:900; }
     .news-notification-badge.show { display:flex; }
+    .sindical-news-card .news-notification-badge { width:13px; min-width:0; height:13px; padding:0; font-size:0; }
+    .sindical-news-card [data-activity-home-dot]:not([hidden]) { display:block; }
     .internal-communications-card .news-notification-badge { top:auto; right:8px; bottom:8px; }
     .news-alerts { margin:0 auto 28px; padding:16px 18px; border:1px solid #f0c9cc; border-radius:18px; background:#fff; display:flex; align-items:center; justify-content:space-between; gap:16px; box-shadow:0 4px 15px rgba(0,0,0,.06); }
     .news-alerts[hidden] { display:none; }
@@ -214,7 +216,7 @@
         <a href="estado-carreteras.html" class="quick-card menu-image-card"><img src="card-estado-carreteras-v2.webp" style="object-fit:contain" alt="Estado de las carreteras. Tráfico e incidencias oficiales"></a>
         <a href="actualidad-laboral.html" class="quick-card menu-image-card news-notification-card" data-news-category="labor-news" aria-label="Actualidad laboral"><img src="card-actualidad-laboral.webp" alt="Actualidad laboral"><span class="news-notification-badge" data-news-badge aria-label="Novedades sin leer">0</span></a>
         <a href="actualidad-empresa.html" class="quick-card menu-image-card news-notification-card" data-news-category="company-news" aria-label="Actualidad de tu empresa"><img src="card-actualidad-empresa.webp" alt="Actualidad de tu empresa"><span class="news-notification-badge" data-news-badge aria-label="Novedades sin leer">0</span></a>
-        <a class="quick-card menu-image-card sindical-news-card news-notification-card" href="actividad-informacion-sindical.html" data-news-category="activity" data-news-categories="activity documentation-info" aria-label="ACTIVIDAD E INFORMACIÓN SINDICAL"><img src="actividad-sindical-480x295.webp" alt="ACTIVIDAD E INFORMACIÓN SINDICAL"><span class="news-notification-badge" data-news-badge aria-label="Novedades sin leer">0</span></a>
+        <a class="quick-card menu-image-card sindical-news-card news-notification-card" href="actividad-informacion-sindical.html" data-news-category="activity" data-news-categories="activity documentation-info" aria-label="ACTIVIDAD E INFORMACIÓN SINDICAL"><img src="actividad-sindical-480x295.webp" alt="ACTIVIDAD E INFORMACIÓN SINDICAL"><span class="news-notification-badge" data-news-badge aria-label="Novedades sin leer">0</span><span class="news-notification-badge" data-activity-home-dot hidden aria-hidden="true"></span></a>
         <article class="quick-card menu-image-card" aria-label="Nuestra sección sindical STR-IG"><img src="card-nuestra-seccion-sindical.webp" alt="Nuestra sección sindical STR-IG"></article>
         <a href="votaciones.html" class="quick-card menu-image-card voting-image-card" aria-label="Elecciones generales del 29-N: votaciones y permisos laborales"><img src="card-votaciones.webp" alt="Votaciones. Elecciones generales · 29-N" loading="lazy"></a>
         <a href="conoce-tus-derechos.html" class="quick-card menu-image-card rights-image-card" aria-label="Conoce tus derechos"><img src="card-conoce-tus-derechos-propuesta-v5.webp" alt="Conoce tus derechos"></a>
@@ -311,6 +313,7 @@ if (heroCarousel && heroDots.length) {
 
 if ('serviceWorker' in navigator) { window.addEventListener('load', async () => { try { const registration = await navigator.serviceWorker.register('./service-worker.js', { updateViaCache:'none' }); registration.update(); let refreshing=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (refreshing) return; refreshing=true; window.location.reload(); }); } catch (error) { console.error('Error al registrar el Service Worker:', error); } }); }
 </script>
+  <script type="module" src="./actividad-sindical-seguimiento.js"></script>
   <script type="module" src="./app-analytics.js"></script>
 </body>
 </html>
